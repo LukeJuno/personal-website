@@ -100,7 +100,7 @@ export default function AboutPage() {
             I&rsquo;m a mom of two, so usually you&rsquo;ll find me
             babywearing one of my kids and hanging out with them.
             I&rsquo;ve also recently started spending a surprising amount
-            of time learning to code and trying out new AI tools. I have a
+            of time vibe coding and trying out new AI tools. I have a
             few projects ongoing; they might take a while to finish but I
             hope to get them off the ground!
           </p>

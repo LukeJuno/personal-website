@@ -1,11 +1,9 @@
 import Image from "next/image";
-import PageHero from "./page-hero";
 import Link from "next/link";
 import SiteShell from "./site-shell";
+import Masthead from "./masthead";
 import TabCredentials from "./tab-credentials";
 import { openTabs } from "./site-data";
-
-const HERO_TONES = { yoga: "olive", babywearing: "rust", currently: "rust" };
 
 export function tabBySlug(slug) {
   const tab = openTabs.find((item) => item.slug === slug);
@@ -13,185 +11,131 @@ export function tabBySlug(slug) {
   return tab;
 }
 
-/**
- * Shared layout for the four Open Tabs detail pages (/yoga, /babywearing,
- * /coding, /currently). Content comes from `openTabs` in site-data.js — each
- * optional block below only renders if that tab has the data for it.
- */
-export default function OpenTabPage({ slug, children }) {
+const back = <Link href="/open-tabs">Off Brief</Link>;
+
+function Credentials({ tab }) {
+  return (
+    <TabCredentials
+      credentials={tab.credentials}
+      credentialsLabel={tab.credentialsLabel}
+      certificationLabel={tab.certificationLabel}
+      certificationFile={tab.certificationFile}
+      resumeLabel={tab.resumeLabel}
+      resumeFile={tab.resumeFile}
+    />
+  );
+}
+
+function Yoga({ tab }) {
+  return (
+    <>
+      <Masthead kicker={back} title={tab.title}>
+        <p>{tab.body[0]}</p>
+      </Masthead>
+      <div className="ed-wide">
+        <Image src={tab.image} alt={tab.imageAlt} width={2200} height={1467} priority quality={90} sizes="(max-width: 1100px) 100vw, 1100px" />
+      </div>
+      <div className="ed-columns">
+        {tab.body.slice(1).map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </div>
+      <div className="ed-poses">
+        {["Camel", "Wild thing", "Handstand", "Fallen angel"].map((title) => {
+          const shot = tab.gallery.find((item) => item.title === title);
+          return (
+            <figure className={`ed-pose ed-pose-${title.split(" ")[0].toLowerCase()}`} key={title}>
+              <div>
+                <Image src={shot.src} alt={shot.alt} fill quality={90} sizes="(max-width: 860px) 100vw, 60vw" />
+              </div>
+              <figcaption>
+                <strong>{shot.title}</strong>
+                {shot.caption}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+      <div className="ed-column">
+        <Credentials tab={tab} />
+      </div>
+    </>
+  );
+}
+
+function Babywearing({ tab }) {
+  return (
+    <div className="ed-uphold">
+      <p className="ed-kicker">{back}</p>
+      <a className="ed-uphold-logo" href="https://upholdbabywearing.com" target="_blank" rel="noreferrer">
+        <img src="https://upholdbabywearing.com/assets/lockup-red.svg" alt="Uphold Babywearing" />
+      </a>
+      <h1>{tab.title}</h1>
+      <p className="ed-standfirst">{tab.body[0]}</p>
+      <p>{tab.body[1]}</p>
+      <p>
+        Visit{" "}
+        <a href="https://upholdbabywearing.com" target="_blank" rel="noreferrer">
+          upholdbabywearing.com
+        </a>{" "}
+        or follow along on Instagram at{" "}
+        <a href="https://www.instagram.com/upholdbabywearing" target="_blank" rel="noreferrer">
+          @upholdbabywearing
+        </a>
+        .
+      </p>
+      <a className="ed-button" href={tab.cta.href}>
+        {tab.cta.label}
+      </a>
+      <Credentials tab={tab} />
+    </div>
+  );
+}
+
+function Currently({ tab }) {
+  return (
+    <>
+      <Masthead kicker={back} title={tab.title}>
+        <p>{tab.body[0]}</p>
+      </Masthead>
+      <div className="ed-spread">
+        <Image src={tab.image} alt={tab.imageAlt} width={tab.imageWidth} height={tab.imageHeight} priority sizes="(max-width: 860px) 100vw, 40vw" />
+        <dl>
+          {tab.nowList.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+              <dd>{row.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="ed-column">
+        <p>{tab.body[1]}</p>
+      </div>
+    </>
+  );
+}
+
+const PAGES = { yoga: Yoga, babywearing: Babywearing, currently: Currently };
+
+export default function OpenTabPage({ slug }) {
   const tab = tabBySlug(slug);
+  const Page = PAGES[slug];
 
   return (
     <SiteShell>
-      <article className="tab-page">
-        <div className="g">
-          <PageHero
-            tone={HERO_TONES[slug]}
-            kicker={<Link href="/open-tabs">Off Brief</Link>}
-            title={tab.title}
-            image={tab.image}
-            alt={tab.imageAlt}
-            media={
-              slug === "babywearing" ? (
-                <div className="g-hero-media g-hero-logo">
-                  <a href="https://upholdbabywearing.com" target="_blank" rel="noreferrer">
-                    <img src="https://upholdbabywearing.com/assets/lockup-red.svg" alt="Uphold Babywearing" />
-                  </a>
-                </div>
-              ) : null
-            }
-          >
-            {tab.body?.length ? <p>{tab.body[0]}</p> : null}
-          </PageHero>
-        </div>
-
-        {tab.body?.length > 1 || tab.comingSoon ? (
-          <div className="tab-intro-band">
-            <div className="tab-intro-band-inner">
-              {tab.body.slice(1).map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              {tab.comingSoon ? (
-                <p>
-                  {tab.comingSoon.text}{" "}
-                  <a href={tab.comingSoon.href} target="_blank" rel="noreferrer">
-                    {tab.comingSoon.linkLabel}
-                  </a>
-                  .
-                </p>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-
-        <div className="tab-page-body">
-          {/* Babywearing: what a session actually involves */}
-          {tab.sessions ? (
-            <section className="tab-sessions">
-              <h2>{tab.sessions.heading}</h2>
-              <p>{tab.sessions.intro}</p>
-              <dl>
-                {tab.sessions.items.map((item) => (
-                  <div key={item.name}>
-                    <dt>{item.name}</dt>
-                    <dd>{item.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-              {tab.sessions.note ? (
-                <p className="tab-sessions-note">{tab.sessions.note}</p>
-              ) : null}
-            </section>
-          ) : null}
-
-          {tab.price ? (
-            <p className="tab-price">
-              <strong>{tab.price.label}</strong>
-              <span>{tab.price.value}</span>
-            </p>
-          ) : null}
-
-          {/* Coding: project list */}
-          {tab.projects?.length ? (
-            <ul className="tab-projects">
-              {tab.projects.map((project) => (
-                <li key={project.name}>
-                  <h2>
-                    {project.href ? (
-                      <a href={project.href} target="_blank" rel="noreferrer">
-                        {project.name}
-                      </a>
-                    ) : (
-                      project.name
-                    )}
-                  </h2>
-                  <p>{project.description}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          {children}
-
-          {/* Yoga: photo gallery — two columns, second column offset down so
-              the pairs stagger. Each photo renders at its own native aspect
-              ratio (no fixed/cropped height), since the source photos come
-              in different sizes. */}
-          {tab.gallery?.length ? (
-            <div className="tab-photo-stack">
-              {[0, 1].map((col) => (
-                <div
-                  className={`tab-photo-stack-col${col === 1 ? " tab-photo-stack-col-offset" : ""}`}
-                  key={col}
-                >
-                  {tab.gallery
-                    .filter((_, i) => i % 2 === col)
-                    .map((shot) => (
-                      <figure className="tab-photo-stack-item" key={shot.src}>
-                        <Image
-                          className="tab-photo-stack-image"
-                          src={shot.src}
-                          alt={shot.alt}
-                          width={shot.width || 1000}
-                          height={shot.height || 1000}
-                          sizes="(max-width: 640px) 92vw, 440px"
-                        />
-                        {shot.title ? (
-                          <figcaption>
-                            <p className="tab-photo-stack-title">
-                              {shot.title}
-                            </p>
-                            <p className="tab-photo-stack-caption">
-                              {shot.caption}
-                            </p>
-                          </figcaption>
-                        ) : null}
-                      </figure>
-                    ))}
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          {tab.cta?.href ? (
-            <div className="tab-actions">
-              <a className="hp-button" href={tab.cta.href}>
-                {tab.cta.label}
-              </a>
-              {tab.secondaryCta?.href ? (
-                <a
-                  className="hp-inline-link"
-                  href={tab.secondaryCta.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {tab.secondaryCta.label}
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-
-          <TabCredentials
-            credentials={tab.credentials}
-            credentialsLabel={tab.credentialsLabel}
-            certificationLabel={tab.certificationLabel}
-            certificationFile={tab.certificationFile}
-            resumeLabel={tab.resumeLabel}
-            resumeFile={tab.resumeFile}
-          />
-        </div>
-
-        <nav className="tab-page-more" aria-label="Other open tabs">
-          <p className="hp-kicker">More off brief</p>
-          <ul>
-            {openTabs
-              .filter((item) => item.slug !== slug)
-              .map((item) => (
-                <li key={item.slug}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ))}
-          </ul>
+      <article className="ed-page">
+        <Page tab={tab} />
+        <nav className="ed-more" aria-label="More Off Brief">
+          <span>More off brief</span>
+          {openTabs
+            .filter((item) => item.slug !== slug)
+            .map((item) => (
+              <Link href={item.href} key={item.slug}>
+                {item.label}
+              </Link>
+            ))}
         </nav>
       </article>
     </SiteShell>

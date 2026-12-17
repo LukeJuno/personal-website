@@ -19,6 +19,7 @@ export default function Home() {
       <div className="g">
         <PageHero
           tone="choc"
+          bottom
           title={`${homeHero.title} ${homeHero.titleAccent}.`}
           image={homeHero.image}
           alt={homeHero.imageAlt}
@@ -67,8 +68,9 @@ export default function Home() {
           <p className="g-caps">{homeServices.kicker}</p>
           <h2 className="g-title">{homeServices.title}</h2>
           <div className="g-columns">
-            {homeServices.items.map((item) => (
+            {homeServices.items.map((item, index) => (
               <article key={item.title}>
+                <Star shape={["spiky", "twinkle", "eight"][index]} className="g-column-star" />
                 <h3>
                   <em>{item.lead}</em> {item.title}
                 </h3>
@@ -80,11 +82,11 @@ export default function Home() {
         </section>
 
         <section className="g-section g-rust">
-          <p className="g-caps">{homeApproach.kicker}</p>
-          <h2 className="g-title">{homeApproach.title}</h2>
+          <h2 className="g-title">{homeApproach.kicker}</h2>
           <div className="g-columns">
-            {homeApproach.items.map((item) => (
+            {homeApproach.items.map((item, index) => (
               <article key={item.title}>
+                <Star shape={["twinkle", "eight", "spiky"][index]} className="g-column-star" />
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -118,7 +120,6 @@ export default function Home() {
         </section>
 
         <section className="g-section g-blue" id="tabs">
-          <p className="g-caps">{homeTabs.kicker}</p>
           <h2 className="g-title">{homeTabs.title}</h2>
           <p className="g-lead">{homeTabs.intro}</p>
           <ul className="g-tags">

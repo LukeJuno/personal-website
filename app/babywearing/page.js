@@ -3,10 +3,10 @@ import OpenTabPage, { tabBySlug } from "../open-tab-page";
 const tab = tabBySlug("babywearing");
 const socialTitle = "Babywearing Consultant in Hong Kong | Alexandra Colgan";
 const socialImage = {
-  url: "/tabs/babywearing-share.jpg",
-  width: 900,
-  height: 1125,
-  alt: tab.imageAlt,
+  url: "/photos/uphold.png",
+  width: 720,
+  height: 720,
+  alt: "Uphold Babywearing logo.",
 };
 
 export const metadata = {

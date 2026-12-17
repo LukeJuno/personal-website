@@ -1,6 +1,6 @@
 import SiteShell from "../site-shell";
 import { ContactPanel } from "../site-sections";
-import PageHero from "../page-hero";
+import Masthead from "../masthead";
 import {
   getSubstackPosts,
   formatPostDate,
@@ -26,17 +26,9 @@ export default async function WritingPage() {
 
   return (
     <SiteShell>
-      <div className="g">
-        <PageHero
-          tone="blue"
-          kicker="Writing"
-          title="Not Too Sweet"
-          image="/tabs/currently-lead.webp"
-          alt="A book open on a sofa arm with two cats behind it."
-        >
-          <p>My Substack where I share honest thoughts on work, motherhood, and figuring things out. Check out my most recent articles below.</p>
-        </PageHero>
-      </div>
+      <Masthead kicker="Writing" title="Not Too Sweet">
+        <p>My Substack where I share honest thoughts on work, motherhood, and figuring things out. Check out my most recent articles below.</p>
+      </Masthead>
 
       <div className="writing-page">
         {posts.length ? (

@@ -14,17 +14,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return (
-    <OpenTabPage slug="currently">
-      <dl className="now-list">
-        {tab.nowList.map((row) => (
-          <div key={row.label}>
-            <dt>{row.label}</dt>
-            <dd>{row.value || "—"}</dd>
-            {row.note ? <dd className="now-note">{row.note}</dd> : null}
-          </div>
-        ))}
-      </dl>
-    </OpenTabPage>
-  );
+  return <OpenTabPage slug="currently" />;
 }

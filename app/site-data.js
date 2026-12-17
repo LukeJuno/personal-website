@@ -169,7 +169,7 @@ export const portfolioIntro = {
 
 export const portfolioSelectedWork = {
   kicker: "Selected Work",
-  title: "Work that made it out of the Word Doc.",
+  title: "Work that made it out of the Word doc.",
   intro:
     "A selection of campaigns, ideas and copy I've helped think up, write for and send out into the world.",
 };
@@ -373,7 +373,7 @@ export const openTabs = [
     imageHeight: 933,
     gallery: [
       {
-        src: "/tabs/yoga-camel.webp",
+        src: "/photos/yoga-camel.webp",
         alt: "Alexandra Colgan in a camel pose backbend.",
         width: 1400,
         height: 933,
@@ -381,7 +381,7 @@ export const openTabs = [
         caption: "A deep backbend I love for how open it leaves me feeling.",
       },
       {
-        src: "/tabs/yoga-wild-thing.webp",
+        src: "/photos/yoga-wild-thing.webp",
         alt: "Alexandra Colgan in a wild thing backbend.",
         width: 1400,
         height: 933,
@@ -389,7 +389,7 @@ export const openTabs = [
         caption: "One of my favorite playful backbends.",
       },
       {
-        src: "/tabs/yoga-fallen-angel.webp",
+        src: "/photos/yoga-fallen-angel.webp",
         alt: "Alexandra Colgan in a fallen angel pose.",
         width: 933,
         height: 1400,
@@ -397,7 +397,7 @@ export const openTabs = [
         caption: "A twist, forward bend, and inversion all in one.",
       },
       {
-        src: "/tabs/yoga-handstand.webp",
+        src: "/photos/yoga-handstand.webp",
         alt: "Alexandra Colgan in a handstand.",
         width: 1400,
         height: 933,
@@ -423,18 +423,12 @@ export const openTabs = [
       "Hi, I’m Alexandra! I’m a trained babywearing consultant and mom of two. You’ll usually find me carrying at least one of my kids, and occasionally both.",
       "I help parents and caregivers in Hong Kong feel comfortable, confident and safe carrying their babies, through one-on-one consultations (in person or online), carrier library try-ons and small workshops.",
     ],
-    comingSoon: {
-      text: "My babywearing business, Uphold Babywearing, is coming soon. Follow along on Instagram at",
-      linkLabel: "@upholdbabywearing",
-      href: "https://www.instagram.com/upholdbabywearing",
-    },
     credentialsLabel: "Training",
     credentials: "Trained with the Australian Babywearing Association (2025).",
-    image: "/tabs/babywearing-lead.webp",
-    imageAlt:
-      "Alexandra Colgan carrying her newborn in a red ring sling, outdoors in Hong Kong.",
-    imageWidth: 1100,
-    imageHeight: 1375,
+    image: "/photos/uphold.png",
+    imageAlt: "Uphold Babywearing logo.",
+    imageWidth: 720,
+    imageHeight: 720,
     cta: {
       label: "Book a consultation or ask a question",
       href: "mailto:alexandracolgan@gmail.com?subject=Babywearing%20consultation",
@@ -520,8 +514,8 @@ export const openTabs = [
       },
       {
         label: "Watching",
-        value: "Frieren: Beyond Journey's End",
-        note: "Almost nothing seems to happen sometimes, and yet it's very touching in a nostalgic way.",
+        value: "Star Trek",
+        note: "I've never seen it before, so I'm finally watching it.",
       },
     ],
     cta: { label: "Get in touch", href: "/contact" },
@@ -625,7 +619,7 @@ export const homeApproach = {
 
 export const homeWork = {
   kicker: "Selected Work",
-  title: "Work that made it out of the Word Doc.",
+  title: "Work that made it out of the Word doc.",
   intro:
     "A selection of campaigns, launches and ideas I've helped think up, write for, and send out into the world.",
   items: [
@@ -658,9 +652,9 @@ export const homeWork = {
 
 export const homeTabs = {
   kicker: "Off Brief",
-  title: "Works in progress.",
+  title: "Off Brief",
   intro:
-    "Yoga, babywearing and coding are projects beyond the brief that I’m currently exploring. This is a space where I share what I’m learning, making and still figuring out.",
+    "Yoga, babywearing and vibe coding are projects beyond the brief that I’m currently exploring. This is a space where I share what I’m learning, making and still figuring out.",
   tags: [
     { label: "Yoga", href: "/yoga" },
     { label: "Babywearing", href: "/babywearing" },

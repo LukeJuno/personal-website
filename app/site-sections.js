@@ -111,29 +111,27 @@ export function LogoMarquee() {
   );
 }
 
-const OT_TONES = { yoga: "olive", babywearing: "butter", coding: "blue", currently: "rust" };
-
 export function OpenTabsGrid() {
   return (
-    <div className="g g-cards">
+    <div className="ed-index">
       {openTabs.map((item) => (
-        <article className={`g-card g-${OT_TONES[item.slug]}`} id={item.slug} key={item.slug}>
-          <Link className="g-card-media" href={item.href}>
+        <article className={`ed-entry ed-entry-${item.slug}`} id={item.slug} key={item.slug}>
+          <Link className="ed-entry-media" href={item.href}>
             <Image
-              src={item.image}
-              alt={item.imageAlt}
+              src={item.slug === "coding" ? "/apps/loubibi/banner.webp" : item.image}
+              alt={item.slug === "coding" ? "Loubibi baby tracker app." : item.imageAlt}
               fill
-              sizes="(max-width: 860px) 100vw, 50vw"
+              sizes="(max-width: 860px) 100vw, 40vw"
             />
           </Link>
-          <div className="g-card-copy">
-            <p className="g-caps">{item.label}</p>
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
-            <Link className="g-button" href={item.href}>
-              Read more
-            </Link>
-          </div>
+          <p className="ed-kicker">{item.label}</p>
+          <h2>
+            <Link href={item.href}>{item.title}</Link>
+          </h2>
+          <p>{item.slug === "babywearing" ? "Uphold Babywearing: consultations, carrier try-ons and small workshops." : item.description}</p>
+          <Link className="ed-link" href={item.href}>
+            Read more
+          </Link>
         </article>
       ))}
     </div>

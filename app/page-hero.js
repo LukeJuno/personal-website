@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 /* The one page opening used across the site: a block of color beside a photo. */
-export default function PageHero({ tone = "blue", kicker, title, image, alt, position, contain, media, children }) {
+export default function PageHero({ tone = "blue", kicker, title, image, alt, position, contain, media, bottom, children }) {
   return (
-    <section className="g-hero">
+    <section className={`g-hero${bottom ? " g-hero-bottom" : ""}`}>
       <div className={`g-hero-copy g-${tone}`}>
         {kicker ? <p className="g-caps">{kicker}</p> : null}
         <h1>{title}</h1>

@@ -1,6 +1,6 @@
 import SiteShell from "../site-shell";
 import { ContactPanel, LogoMarquee } from "../site-sections";
-import PageHero from "../page-hero";
+import Masthead from "../masthead";
 import { Star } from "../accents";
 import { PortfolioWork } from "../portfolio-work";
 import { portfolioIntro, portfolioSelectedWork } from "../site-data";
@@ -23,18 +23,9 @@ export default function PortfolioPage() {
   return (
     <SiteShell>
       <div className="hp pf">
-        <div className="g">
-          <PageHero
-            tone="blue"
-            kicker={portfolioIntro.kicker}
-            title={portfolioIntro.title}
-            image="/photos/standing.webp"
-            alt="Alexandra Colgan standing against a plain wall."
-            position="78% 30%"
-          >
-            <p>{portfolioIntro.intro}</p>
-          </PageHero>
-        </div>
+        <Masthead kicker={portfolioIntro.kicker} title={portfolioIntro.title}>
+          <p>{portfolioIntro.intro}</p>
+        </Masthead>
 
         <LogoMarquee />
 
