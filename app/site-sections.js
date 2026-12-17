@@ -116,13 +116,15 @@ export function OpenTabsGrid() {
     <div className="ed-index">
       {openTabs.map((item) => (
         <article className={`ed-entry ed-entry-${item.slug}`} id={item.slug} key={item.slug}>
-          <Link className="ed-entry-media" href={item.href}>
+          <Link className="ed-stamp" href={item.href}>
+            <span className="ed-entry-media">
             <Image
-              src={item.slug === "coding" ? "/apps/loubibi/banner.webp" : item.image}
+              src={item.slug === "coding" ? "/apps/loubibi/logo.webp" : item.image}
               alt={item.slug === "coding" ? "Loubibi baby tracker app." : item.imageAlt}
               fill
               sizes="(max-width: 860px) 100vw, 40vw"
             />
+            </span>
           </Link>
           <p className="ed-kicker">{item.label}</p>
           <h2>

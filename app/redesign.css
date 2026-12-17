@@ -321,3 +321,77 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 
 .page-shell .site-footer { border-radius: 0; margin-bottom: 0; }
+
+/* A calmer scale: more fits on screen. */
+html { font-size: 93.75%; }
+:root { --hp-band: clamp(44px, 5vw, 72px); }
+.g-hero { min-height: min(68vh, 620px); }
+.g-hero-media, .g-split-media { min-height: 360px; }
+.g-split-media { min-height: 440px; }
+.g-split-copy { padding-block: 48px; }
+.g .g-hero-copy h1 { font-size: clamp(2.75rem, 5vw, 4.75rem); }
+.g .g-title { font-size: clamp(2.25rem, 3.8vw, 3.5rem); }
+.g .g-statement p { font-size: clamp(1.25rem, 1.7vw, 1.6rem); }
+.g .g-contact-lead { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.g-work-row { max-width: 1100px; margin-inline: auto; }
+.ed-masthead { gap: 16px; padding-block: clamp(44px, 5vw, 72px) 36px; }
+.ed-masthead h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); max-width: 18ch; }
+.ed-standfirst, .ed-masthead p { font-size: 1.0625rem; }
+.ed-wide { max-width: 760px; }
+.ed-poses { max-width: 860px; gap: 32px 20px; }
+.ed-columns { max-width: 760px; padding-block: 36px; }
+.ed-column { max-width: 40rem; padding-block: 28px 40px; }
+.ed-spread { max-width: 760px; grid-template-columns: 2fr 3fr; }
+.ed-spread dl { gap: 24px; }
+.ed-spread dd:first-of-type { font-size: 1.75rem; }
+.ed-uphold { padding-top: 44px; gap: 20px; }
+.ed-uphold-logo img { width: min(280px, 70vw); }
+.ed-uphold h1 { margin-top: 8px; font-size: clamp(2.5rem, 4.5vw, 3.75rem); }
+.ed-feature { max-width: 760px; }
+.ed-feature-text { padding: 24px 0 32px; }
+.ed-feature-text h2 { font-size: clamp(2.5rem, 4vw, 3.25rem); }
+.ed-screens { gap: 14px; max-width: 640px; margin-inline: auto; }
+.writing-page { width: min(100%, 880px); }
+.writing-card-title { font-size: 1.5rem; }
+.pf-work-row { padding-block: 44px; }
+.pf-work-grid { max-width: 980px; grid-template-columns: 1fr 1fr; gap: 44px; }
+.pf-work-number { max-width: 980px; font-size: 2.5rem; margin-bottom: 12px; }
+.pf-work-title { font-size: clamp(1.9rem, 2.8vw, 2.5rem); }
+.pf-work-blocks > div { padding: 12px 0; }
+.site-footer { padding-block: 44px 28px; }
+.site-footer .wordmark-text { font-size: clamp(3rem, 5vw, 4.5rem); }
+
+/* Off Brief: four across, each in a stamp frame. */
+.ed-index { grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1140px; padding-top: 8px; }
+.ed-entry:nth-child(even) { margin-top: 0; }
+.ed-stamp { --bite: 6px; display: block; width: 100%; padding: 16px; margin-bottom: 6px; background: var(--rust);
+  -webkit-mask: radial-gradient(circle, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) -9px -9px / 18px 18px round, linear-gradient(#000 0 0) content-box;
+  mask: radial-gradient(circle, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) -9px -9px / 18px 18px round, linear-gradient(#000 0 0) content-box; }
+.ed-entry-babywearing .ed-stamp { background: var(--blue); }
+.ed-entry-coding .ed-stamp { background: var(--olive); }
+.ed-entry-currently .ed-stamp { background: var(--choc); }
+.ed-entry-media { margin: 0; }
+.ed-entry-coding .ed-entry-media img { object-fit: contain; background: #eef2ea; }
+.ed-entry h2 { font-size: 1.6rem; }
+
+/* Even space around the logo band. */
+.pf-marquee { padding: 36px 0; }
+
+/* Orange: a portfolio band and the footer. */
+.pf-work-row:nth-child(3) { background: var(--rust); color: #fff4e4; }
+.pf-work-row:nth-child(3) :is(h3, p, button, .pf-work-label, .pf-work-type, .pf-work-number, .pf-work-brand, .pf-work-text) { color: #fff4e4; }
+.pf-work-row:nth-child(3) .pf-work-blocks > div { border-color: rgba(255, 244, 228, 0.35); }
+.page-shell .site-footer { background: var(--rust); }
+.site-footer .footer-heading { color: var(--butter); }
+
+/* Approach stars: same order as the services above. */
+.g .g-column-star { width: 52px; height: 52px; }
+.g-rust .g-columns article:nth-child(1) .g-column-star { color: var(--butter); }
+.g-rust .g-columns article:nth-child(2) .g-column-star { color: var(--blue); }
+.g-rust .g-columns article:nth-child(3) .g-column-star { color: #fff4e4; }
+
+@media (max-width: 960px) { .ed-index { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .pf-work-grid, .ed-spread { grid-template-columns: 1fr; } .g-hero { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ed-index { grid-template-columns: 1fr; max-width: 360px; } }
+
+.ed-entry-coding .ed-entry-media img { padding: 14px; background: #f1f3ea; }

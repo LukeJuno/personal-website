@@ -35,7 +35,7 @@ export default function AppsPage() {
 
         <section className="ed-feature">
           <Link href={main.href}>
-            <Image src="/apps/loubibi/banner.webp" alt="Loubibi baby tracker." width={1600} height={900} priority sizes="(max-width: 1100px) 100vw, 1100px" />
+            <Image src="/apps/loubibi/banner.webp" alt="Loubibi baby tracker." width={2000} height={857} priority quality={90} sizes="(max-width: 700px) 100vw, 640px" />
           </Link>
           <div className="ed-feature-text">
             <h2>{main.name}</h2>

@@ -64,7 +64,6 @@ export default function Home() {
         </section>
 
         <section className="g-section g-butter" id="services">
-          <Star shape="eight" className="g-accent-inline" />
           <p className="g-caps">{homeServices.kicker}</p>
           <h2 className="g-title">{homeServices.title}</h2>
           <div className="g-columns">
@@ -86,7 +85,7 @@ export default function Home() {
           <div className="g-columns">
             {homeApproach.items.map((item, index) => (
               <article key={item.title}>
-                <Star shape={["twinkle", "eight", "spiky"][index]} className="g-column-star" />
+                <Star shape={["spiky", "twinkle", "eight"][index]} className="g-column-star" />
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
