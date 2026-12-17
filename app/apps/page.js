@@ -1,3 +1,4 @@
+import { shareImage } from "../share-image";
 import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "../site-shell";
@@ -15,6 +16,7 @@ export const metadata = {
   description: pageDescription,
   alternates: { canonical: "apps" },
   openGraph: {
+    images: [shareImage],
     title: "Apps | Alexandra Colgan",
     description: pageDescription,
     url: "apps",

@@ -1,3 +1,4 @@
+import { shareImage } from "../share-image";
 import SiteShell from "../site-shell";
 import Masthead from "../masthead";
 import ContactForm from "../contact-form";
@@ -14,6 +15,7 @@ export const metadata = {
   description: pageDescription,
   alternates: { canonical: "contact" },
   openGraph: {
+    images: [shareImage],
     title: pageTitle,
     description: pageDescription,
     url: "contact",
