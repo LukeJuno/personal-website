@@ -1,3 +1,4 @@
+import { shareImage } from "../share-image";
 import SiteShell from "../site-shell";
 import { ContactPanel } from "../site-sections";
 import Masthead from "../masthead";
@@ -15,6 +16,7 @@ export const metadata = {
   description: pageDescription,
   alternates: { canonical: "writing" },
   openGraph: {
+    images: [shareImage],
     title: "Writing | Alexandra Colgan",
     description: pageDescription,
     url: "writing",

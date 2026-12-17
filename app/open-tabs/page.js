@@ -1,3 +1,4 @@
+import { shareImage } from "../share-image";
 import SiteShell from "../site-shell";
 import Masthead from "../masthead";
 import { ContactPanel, OpenTabsGrid } from "../site-sections";
@@ -10,6 +11,7 @@ export const metadata = {
   description: pageDescription,
   alternates: { canonical: "open-tabs" },
   openGraph: {
+    images: [shareImage],
     title: "Off Brief | Alexandra Colgan",
     description: pageDescription,
     url: "open-tabs",

@@ -1,3 +1,4 @@
+import { shareImage } from "../share-image";
 import Link from "next/link";
 import SiteShell from "../site-shell";
 import PageHero from "../page-hero";
@@ -15,6 +16,7 @@ export const metadata = {
   description: pageDescription,
   alternates: { canonical: "about" },
   openGraph: {
+    images: [shareImage],
     title: pageTitle,
     description: pageDescription,
     url: "about",
