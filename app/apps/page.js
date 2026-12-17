@@ -36,23 +36,18 @@ export default function AppsPage() {
         </Masthead>
 
         <section className="ed-feature">
-          <Link href={main.href}>
-            <Image src="/apps/loubibi/banner.webp" alt="Loubibi baby tracker." width={2000} height={857} priority quality={90} sizes="(max-width: 700px) 100vw, 640px" />
+          <Link className="ed-pair" href={main.href} aria-label={`View ${main.name}`}>
+            {[1, 2].map((n) => (
+              <Image key={n} src={`/apps/loubibi/screens/loubibi-0${n}.webp`} alt={`Loubibi screen ${n}.`} width={720} height={1565} priority sizes="(max-width: 600px) 45vw, 270px" />
+            ))}
           </Link>
           <div className="ed-feature-text">
             <h2>{main.name}</h2>
-            <div>
-              {main.caption ? <p>{main.caption}</p> : null}
-              <p>{main.summary}</p>
-              <Link className="ed-button" href={main.href}>
-                View app
-              </Link>
-            </div>
-          </div>
-          <div className="ed-screens">
-            {[1, 2, 3, 4].map((n) => (
-              <Image key={n} src={`/apps/loubibi/screens/loubibi-0${n}.webp`} alt={`Loubibi screen ${n}.`} width={600} height={1300} sizes="(max-width: 860px) 45vw, 250px" />
-            ))}
+            {main.caption ? <p>{main.caption}</p> : null}
+            <p>{main.summary}</p>
+            <Link className="ed-button" href={main.href}>
+              View app
+            </Link>
           </div>
         </section>
 

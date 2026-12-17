@@ -440,3 +440,15 @@ html { font-size: 93.75%; }
 .ed-page .ed-credentials .tab-credential-links button::after { content: none; }
 .ed-page .ed-credentials .tab-credential-links button:hover { background: var(--choc); border-color: var(--choc); color: #fff4e4; }
 .ed-subhead { padding: 16px var(--hp-gutter) 32px; }
+
+/* Loubibi: two screens side by side, words centered underneath. */
+.ed-feature { max-width: 640px; }
+.ed-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ed-pair img { width: 100%; height: auto; }
+.ed-feature-text { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 28px 0 0; }
+.ed-feature-text .ed-button { align-self: center; margin-top: 6px; }
+
+/* Phones: the hero words stack as a tidy list. */
+@media (max-width: 860px) {
+  .g .g-hero .g-spread { flex-direction: column; justify-content: flex-start; gap: 8px; }
+}
