@@ -29,7 +29,7 @@ export default function AppsPage() {
   return (
     <SiteShell>
       <div className="ed-page">
-        <Masthead kicker={<Link href="/open-tabs">Off Brief</Link>} title="Apps.">
+        <Masthead kicker={<Link href="/open-tabs">Off Brief</Link>} title="Apps">
           <p>Mostly I build things I want to exist.</p>
         </Masthead>
 
@@ -56,24 +56,22 @@ export default function AppsPage() {
 
         <section className="ed-also">
           <h2>Also built</h2>
-          {tab.projects.map((project) => (
-            <div key={project.name}>
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-            </div>
-          ))}
+          <div>
+            <h3>Cantonese For Kids</h3>
+            <p>Simple phrases, words, story time and local slang, with Jyutping and audio so you can hear it out loud and repeat it.</p>
+            <p>{tab.body[0]}</p>
+            <p>{tab.body[1]}</p>
+            <TabCredentials
+              credentials={tab.credentials}
+              certificationLabel={tab.certificationLabel}
+              certificationFile={tab.certificationFile}
+            />
+          </div>
+          <div>
+            <h3>This website</h3>
+            <p>Designed and built from scratch with AI.</p>
+          </div>
         </section>
-
-        <div className="ed-column">
-          {tab.body.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-          <TabCredentials
-            credentials={tab.credentials}
-            certificationLabel={tab.certificationLabel}
-            certificationFile={tab.certificationFile}
-          />
-        </div>
       </div>
 
       <ContactPanel />

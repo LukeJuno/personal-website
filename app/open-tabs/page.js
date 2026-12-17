@@ -19,7 +19,7 @@ export const metadata = {
 export default function OpenTabsPage() {
   return (
     <SiteShell>
-      <Masthead kicker="Off Brief" title="Works in progress.">
+      <Masthead kicker="Off Brief" title="Works in progress">
         <p>Yoga, babywearing and vibe coding are projects beyond the brief that I’m currently exploring. This is a space where I share what I’m learning, making and still figuring out.</p>
       </Masthead>
 

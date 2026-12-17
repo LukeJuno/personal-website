@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "./site-shell";
 import Masthead from "./masthead";
+import Squiggle from "./squiggle";
 import TabCredentials from "./tab-credentials";
 import { openTabs } from "./site-data";
 
@@ -33,7 +34,9 @@ function Yoga({ tab }) {
         <p>{tab.body[0]}</p>
       </Masthead>
       <div className="ed-wide">
-        <Image src={tab.image} alt={tab.imageAlt} width={2200} height={1467} priority quality={90} sizes="(max-width: 1100px) 100vw, 1100px" />
+        <Squiggle>
+          <Image src={tab.image} alt={tab.imageAlt} width={2200} height={1467} priority quality={90} sizes="(max-width: 860px) 100vw, 760px" />
+        </Squiggle>
       </div>
       <div className="ed-columns">
         {tab.body.slice(1).map((line) => (
@@ -45,9 +48,11 @@ function Yoga({ tab }) {
           const shot = tab.gallery.find((item) => item.title === title);
           return (
             <figure className={`ed-pose ed-pose-${title.split(" ")[0].toLowerCase()}`} key={title}>
-              <div>
-                <Image src={shot.src} alt={shot.alt} fill quality={90} sizes="(max-width: 860px) 100vw, 60vw" />
-              </div>
+              <Squiggle>
+                <div className="ed-pose-photo">
+                  <Image src={shot.src} alt={shot.alt} fill quality={90} sizes="(max-width: 860px) 100vw, 420px" />
+                </div>
+              </Squiggle>
               <figcaption>
                 <strong>{shot.title}</strong>
                 {shot.caption}
@@ -84,10 +89,6 @@ function Babywearing({ tab }) {
         </a>
         .
       </p>
-      <a className="ed-button" href={tab.cta.href}>
-        {tab.cta.label}
-      </a>
-      <Credentials tab={tab} />
     </div>
   );
 }
@@ -99,7 +100,9 @@ function Currently({ tab }) {
         <p>{tab.body[0]}</p>
       </Masthead>
       <div className="ed-spread">
-        <Image src={tab.image} alt={tab.imageAlt} width={tab.imageWidth} height={tab.imageHeight} priority sizes="(max-width: 860px) 100vw, 40vw" />
+        <div className="ed-stamp ed-stamp-photo">
+          <Image src={tab.image} alt={tab.imageAlt} width={tab.imageWidth} height={tab.imageHeight} priority sizes="(max-width: 860px) 100vw, 320px" />
+        </div>
         <dl>
           {tab.nowList.map((row) => (
             <div key={row.label}>

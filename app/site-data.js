@@ -504,13 +504,13 @@ export const openTabs = [
     nowList: [
       {
         label: "Reading",
-        value: "Dungeon Crawler Carl",
-        note: "A man in his boxer shorts and his ex's cat fight through a dungeon on live intergalactic TV. Not at all what I imagined I'd like, but I read all eight books faster than any other series I've picked up.",
+        value: "The Faith of Beasts",
+        note: "The second book in The Captive's War series, from the authors of one of my favorite series, The Expanse.",
       },
       {
         label: "Listening",
-        value: "Sleep Token",
-        note: "Possibly re-entering my emo rock phase.",
+        value: "Elderbrook, Joji, HAIM and Sleep Token",
+        note: "A bit of a random mix.",
       },
       {
         label: "Watching",
