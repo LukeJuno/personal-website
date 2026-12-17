@@ -422,42 +422,16 @@ export const openTabs = [
     title: "Babywearing consultant",
     description: "Mom of two.",
     body: [
-      "Babywearing has seen me through two babies. And not even as a nice-to-have, but as the thing that made it possible to have hands, leave the house, and keep my toddler close while her baby sister slept.",
-      "Babywearing isn't just practical, it's a way to keep your little ones close and comforted. Getting the right carrier, fitted properly, for the right body and the right stage, is the difference between something you abandon to the back of the closet and something you use every day for years. Most people who say babywearing \u201cdidn't work\u201d for them were sold the wrong carrier and never shown how to wear it.",
-      "I certified with the Australian Babywearing Association in 2025 so I could help with exactly that. I'm available for consultations — fitting, carrier selection, troubleshooting, and working out what suits your body and your baby rather than what's trending.",
-      "I'm also hoping to open a carrier library, carrier workshops and babywearing activities in Hong Kong, so people can try before committing and explore babywearing properly. If that's of interest, let me know and I'll keep you posted.",
+      "Hi, I’m Alexandra! I’m a trained babywearing consultant and mom of two. You’ll usually find me carrying at least one of my kids, and occasionally both.",
+      "I help parents and caregivers in Hong Kong feel comfortable, confident and safe carrying their babies, through one-on-one consultations (in person or online), carrier library try-ons and small workshops.",
     ],
-    /* Drafted from how certified consultants elsewhere structure sessions —
-       60–90 minutes is the standard, with demo dolls and 2–3 carriers tried. */
-    sessions: {
-      heading: "What a consultation involves",
-      intro:
-        "Every session is shaped around you, your baby and how you actually live. Broadly, here's what to expect.",
-      items: [
-        {
-          name: "One to one, in person",
-          detail:
-            "60 to 90 minutes, at your home or somewhere that suits. We'll talk through what you need, try two or three carriers, and practice until you can do it yourself without me. You'll leave able to put it on, take it off and check the fit on your own.",
-        },
-        {
-          name: "One to one, online",
-          detail:
-            "45 to 60 minutes over video. Best if you already have a carrier and it isn't sitting right, or you want help choosing before you buy. Bring the carrier and the baby.",
-        },
-        {
-          name: "Small groups",
-          detail:
-            "For friends, antenatal groups or workplaces. Everyone gets hands-on time and there's usually more carriers to try between you.",
-        },
-      ],
-      note: "Follow-up support is included — babies change shape and what worked at six weeks often doesn't at six months.",
+    comingSoon: {
+      text: "My babywearing business, Uphold Babywearing, is coming soon. Follow along on Instagram at",
+      linkLabel: "@upholdbabywearing",
+      href: "https://www.instagram.com/upholdbabywearing",
     },
-    price: {
-      label: "Price",
-      value: "Available on request, because every need is different.",
-    },
-    credentials:
-      "Babywearing certification, Australian Babywearing Association, 2025",
+    credentialsLabel: "Training",
+    credentials: "Trained with the Australian Babywearing Association (2025).",
     image: "/tabs/babywearing-lead.webp",
     imageAlt:
       "Alexandra Colgan carrying her newborn in a red ring sling, outdoors in Hong Kong.",
@@ -467,16 +441,15 @@ export const openTabs = [
       label: "Book a consultation or ask a question",
       href: "mailto:alexandracolgan@gmail.com?subject=Babywearing%20consultation",
     },
-    secondaryCta: { label: "Join the WhatsApp group", href: "" },
     certificationLabel: "View babywearing certification",
     certificationFile: "/cert-babywearing.pdf",
     metaTitle: "Babywearing Consultant in Hong Kong",
     metaDescription:
-      "Certified babywearing consultant in Hong Kong. Carrier fitting, carrier selection and troubleshooting, in person or online. Carrier library in the works.",
+      "Babywearing consultant in Hong Kong. One-on-one consultations in person or online, carrier library try-ons and small workshops for parents and caregivers.",
     isService: true,
     serviceName: "Babywearing consultation",
     serviceDescription:
-      "One-to-one and small group babywearing consultations in Hong Kong: carrier fitting, carrier selection and troubleshooting for newborns through toddlers, in person or online.",
+      "Babywearing consultant in Hong Kong. One-on-one consultations in person or online, carrier library try-ons and small workshops for parents and caregivers.",
   },
   {
     slug: "coding",
