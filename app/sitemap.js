@@ -15,7 +15,6 @@ const staticRoutes = [
   "/open-tabs",
   "/yoga",
   "/babywearing",
-  "/coding",
   "/currently",
   "/contact",
 ];

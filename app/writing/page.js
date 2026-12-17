@@ -1,5 +1,6 @@
 import SiteShell from "../site-shell";
 import { ContactPanel } from "../site-sections";
+import Masthead from "../masthead";
 import {
   getSubstackPosts,
   formatPostDate,
@@ -25,16 +26,11 @@ export default async function WritingPage() {
 
   return (
     <SiteShell>
-      <div className="writing-page">
-        <header className="writing-intro">
-          <p className="section-kicker">Writing</p>
-          <h1 className="writing-title">Not Too Sweet</h1>
-          <p className="writing-intro-copy">
-            My Substack where I share honest thoughts on work, motherhood, and
-            figuring things out. Check out my most recent articles below.
-          </p>
-        </header>
+      <Masthead kicker="Writing" title="Not Too Sweet">
+        <p>My Substack where I share honest thoughts on work, motherhood, and figuring things out. Check out my most recent articles below.</p>
+      </Masthead>
 
+      <div className="writing-page">
         {posts.length ? (
           <div className="writing-grid">
             {posts.map((post) => (

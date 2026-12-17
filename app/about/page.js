@@ -1,6 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "../site-shell";
+import PageHero from "../page-hero";
+import { Star } from "../accents";
+import { ContactPanel } from "../site-sections";
 
 const pageTitle = "About Alexandra Colgan | Creative Copywriter in Hong Kong";
 const pageDescription =
@@ -45,15 +47,20 @@ const aboutFacts = [
 export default function AboutPage() {
   return (
     <SiteShell>
-      <div className="hp">
-        <section className="hp-hero about-hero">
-          <div className="hp-hero-copy">
-            <p className="hp-kicker">About</p>
-            <h1 className="hp-hero-title">Hi, I&rsquo;m Alexandra.</h1>
-            <p className="hp-hero-intro about-hero-lead">
-              A Hong Kong-based creative and copywriter.
-            </p>
-            <div className="about-intro about-hero-copy">
+      <div className="g">
+        <PageHero
+          tone="blue"
+          kicker="About"
+          title={<>Hi, I&rsquo;m Alexandra.</>}
+          image="/about/portrait.webp"
+          alt="Portrait of Alexandra Colgan"
+          position="50% 20%"
+        >
+          <p>A Hong Kong-based creative and copywriter.</p>
+        </PageHero>
+
+        <section className="g-section g-paper g-prose">
+
             <p>
               I work with clients who have something to say but need help
               working out the best way to say it.
@@ -70,69 +77,44 @@ export default function AboutPage() {
               interested in good thinking, useful writing and work that
               feels like it came from actual people.
             </p>
-          </div>
-          </div>
-
-          <div className="hp-portrait">
-            <span className="hp-portrait-shadow" aria-hidden="true" />
-            <Image
-              className="hp-portrait-image"
-              src="/about/portrait.webp"
-              alt="Portrait of Alexandra Colgan"
-              width={1074}
-              height={1464}
-              priority
-              sizes="(max-width: 860px) 92vw, 44vw"
-            />
-          </div>
         </section>
 
-        <section className="about-facts" aria-labelledby="about-facts-title">
-          <h2 className="hp-heading" id="about-facts-title">
+        <section className="g-section g-butter" aria-labelledby="about-facts-title">
+          <Star shape="spiky" className="g-accent-inline" />
+          <h2 className="g-title" id="about-facts-title">
             A few things about me
           </h2>
-          <ul className="about-facts-grid">
-            {aboutFacts.map((group) => (
-              <li className="about-fact-group" key={group[0].label}>
-                <ul className="about-fact-stack">
-                  {group.map((fact) => (
-                    <li className="about-fact" key={fact.label}>
-                      <span className="about-fact-number">{fact.number}</span>
-                      <span className="about-fact-label">{fact.label}</span>
-                    </li>
-                  ))}
-                </ul>
+          <ul className="g-facts">
+            {aboutFacts.flat().map((fact) => (
+              <li key={fact.label}>
+                <span>{fact.number}</span>
+                {fact.label}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="about-personal">
-          <p className="hp-kicker">Outside work</p>
-          <p className="about-personal-copy">
+        <section className="g-section g-rust g-prose">
+          <p className="g-caps">Outside work</p>
+          <p>
             I&rsquo;m a mom of two, so usually you&rsquo;ll find me
             babywearing one of my kids and hanging out with them.
             I&rsquo;ve also recently started spending a surprising amount
-            of time learning to code and trying out new AI tools. I have a
+            of time vibe coding and trying out new AI tools. I have a
             few projects ongoing; they might take a while to finish but I
             hope to get them off the ground!
           </p>
-          <Link className="hp-button hp-button-sage" href="/open-tabs">
+          <Link className="g-button" href="/open-tabs">
             Check out what I&rsquo;m doing
           </Link>
         </section>
-
-        <section className="hp-band hp-band-cream hp-center">
-          <h2 className="hp-heading">Have a project in mind?</h2>
-          <p className="about-cta-quote">
-            Tell me what you&rsquo;ve been working on.
-          </p>
-          <p className="hp-body hp-lead-center">I&rsquo;d love to hear about it.</p>
-          <Link className="hp-button" href="/contact">
-            Get in touch
-          </Link>
-        </section>
       </div>
+
+      <ContactPanel
+        title="Have a project in mind?"
+        lead={<>Tell me what you&rsquo;ve been working on.</>}
+        body={["I\u2019d love to hear about it."]}
+      />
     </SiteShell>
   );
 }

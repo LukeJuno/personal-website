@@ -26,7 +26,7 @@ export default function SiteShell({ children }) {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-profile">
-            <Wordmark compact />
+            <Wordmark stacked />
             <p>Hong Kong-based creative and copywriter.</p>
           </div>
           <nav className="footer-nav" aria-label="Footer navigation">

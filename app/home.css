@@ -618,6 +618,10 @@
   margin: 0 0 1.625rem 0;
 }
 
+.tab-intro-band-inner a {
+  text-decoration: underline;
+}
+
 .tab-intro-band-inner p:last-child {
   margin-bottom: 0;
 }

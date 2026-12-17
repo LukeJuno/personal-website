@@ -3,8 +3,7 @@ export const primaryNav = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
   { href: "/writing", label: "Writing" },
-  { href: "/apps", label: "Apps" },
-  { href: "/open-tabs", label: "Open Tabs" },
+  { href: "/open-tabs", label: "Off Brief" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -15,7 +14,6 @@ export const headerNav = [
   primaryNav.find((item) => item.href === "/about"),
   primaryNav.find((item) => item.href === "/portfolio"),
   primaryNav.find((item) => item.href === "/writing"),
-  primaryNav.find((item) => item.href === "/apps"),
   primaryNav.find((item) => item.href === "/open-tabs"),
 ];
 
@@ -23,7 +21,7 @@ export const footerNav = [
   { href: "/about", label: "About" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/writing", label: "Writing" },
-  { href: "/apps", label: "Apps" },
+  { href: "/open-tabs", label: "Off Brief" },
   { href: "/yoga", label: "Yoga" },
   { href: "/babywearing", label: "Babywearing" },
 ];
@@ -171,7 +169,7 @@ export const portfolioIntro = {
 
 export const portfolioSelectedWork = {
   kicker: "Selected Work",
-  title: "Work that made it out of the Word Doc.",
+  title: "Work that made it out of the Word doc.",
   intro:
     "A selection of campaigns, ideas and copy I've helped think up, write for and send out into the world.",
 };
@@ -369,13 +367,13 @@ export const openTabs = [
       "I believe there's always something new to learn every time you step on the mat. I teach occasionally and practice most days. If you're looking for a class or a private session, get in touch.",
     ],
     credentials: "200hr YTT & CET with Samrat Dasgupta at Pure Yoga, 2020",
-    image: "/tabs/yoga-lead.webp",
+    image: "/photos/yoga.webp",
     imageAlt: "Alexandra Colgan in a low lunge with a side bend.",
     imageWidth: 1400,
     imageHeight: 933,
     gallery: [
       {
-        src: "/tabs/yoga-camel.webp",
+        src: "/photos/yoga-camel.webp",
         alt: "Alexandra Colgan in a camel pose backbend.",
         width: 1400,
         height: 933,
@@ -383,7 +381,7 @@ export const openTabs = [
         caption: "A deep backbend I love for how open it leaves me feeling.",
       },
       {
-        src: "/tabs/yoga-wild-thing.webp",
+        src: "/photos/yoga-wild-thing.webp",
         alt: "Alexandra Colgan in a wild thing backbend.",
         width: 1400,
         height: 933,
@@ -391,15 +389,15 @@ export const openTabs = [
         caption: "One of my favorite playful backbends.",
       },
       {
-        src: "/tabs/yoga-fallen-angel.webp",
+        src: "/photos/yoga-fallen-angel-square.webp",
         alt: "Alexandra Colgan in a fallen angel pose.",
-        width: 933,
-        height: 1400,
+        width: 2000,
+        height: 2000,
         title: "Fallen angel",
         caption: "A twist, forward bend, and inversion all in one.",
       },
       {
-        src: "/tabs/yoga-handstand.webp",
+        src: "/photos/yoga-handstand.webp",
         alt: "Alexandra Colgan in a handstand.",
         width: 1400,
         height: 933,
@@ -422,67 +420,34 @@ export const openTabs = [
     title: "Babywearing consultant",
     description: "Mom of two.",
     body: [
-      "Babywearing has seen me through two babies. And not even as a nice-to-have, but as the thing that made it possible to have hands, leave the house, and keep my toddler close while her baby sister slept.",
-      "Babywearing isn't just practical, it's a way to keep your little ones close and comforted. Getting the right carrier, fitted properly, for the right body and the right stage, is the difference between something you abandon to the back of the closet and something you use every day for years. Most people who say babywearing \u201cdidn't work\u201d for them were sold the wrong carrier and never shown how to wear it.",
-      "I certified with the Australian Babywearing Association in 2025 so I could help with exactly that. I'm available for consultations — fitting, carrier selection, troubleshooting, and working out what suits your body and your baby rather than what's trending.",
-      "I'm also hoping to open a carrier library, carrier workshops and babywearing activities in Hong Kong, so people can try before committing and explore babywearing properly. If that's of interest, let me know and I'll keep you posted.",
+      "Hi, I’m Alexandra! I’m a trained babywearing consultant and mom of two. You’ll usually find me carrying at least one of my kids, and occasionally both.",
+      "I help parents and caregivers in Hong Kong feel comfortable, confident and safe carrying their babies, through one-on-one consultations (in person or online), carrier library try-ons and small workshops.",
     ],
-    /* Drafted from how certified consultants elsewhere structure sessions —
-       60–90 minutes is the standard, with demo dolls and 2–3 carriers tried. */
-    sessions: {
-      heading: "What a consultation involves",
-      intro:
-        "Every session is shaped around you, your baby and how you actually live. Broadly, here's what to expect.",
-      items: [
-        {
-          name: "One to one, in person",
-          detail:
-            "60 to 90 minutes, at your home or somewhere that suits. We'll talk through what you need, try two or three carriers, and practice until you can do it yourself without me. You'll leave able to put it on, take it off and check the fit on your own.",
-        },
-        {
-          name: "One to one, online",
-          detail:
-            "45 to 60 minutes over video. Best if you already have a carrier and it isn't sitting right, or you want help choosing before you buy. Bring the carrier and the baby.",
-        },
-        {
-          name: "Small groups",
-          detail:
-            "For friends, antenatal groups or workplaces. Everyone gets hands-on time and there's usually more carriers to try between you.",
-        },
-      ],
-      note: "Follow-up support is included — babies change shape and what worked at six weeks often doesn't at six months.",
-    },
-    price: {
-      label: "Price",
-      value: "Available on request, because every need is different.",
-    },
-    credentials:
-      "Babywearing certification, Australian Babywearing Association, 2025",
-    image: "/tabs/babywearing-lead.webp",
-    imageAlt:
-      "Alexandra Colgan carrying her newborn in a red ring sling, outdoors in Hong Kong.",
-    imageWidth: 1100,
-    imageHeight: 1375,
+    credentialsLabel: "Training",
+    credentials: "Trained with the Australian Babywearing Association (2025).",
+    image: "/photos/uphold.png",
+    imageAlt: "Uphold Babywearing logo.",
+    imageWidth: 720,
+    imageHeight: 720,
     cta: {
       label: "Book a consultation or ask a question",
       href: "mailto:alexandracolgan@gmail.com?subject=Babywearing%20consultation",
     },
-    secondaryCta: { label: "Join the WhatsApp group", href: "" },
     certificationLabel: "View babywearing certification",
     certificationFile: "/cert-babywearing.pdf",
     metaTitle: "Babywearing Consultant in Hong Kong",
     metaDescription:
-      "Certified babywearing consultant in Hong Kong. Carrier fitting, carrier selection and troubleshooting, in person or online. Carrier library in the works.",
+      "Babywearing consultant in Hong Kong. One-on-one consultations in person or online, carrier library try-ons and small workshops for parents and caregivers.",
     isService: true,
     serviceName: "Babywearing consultation",
     serviceDescription:
-      "One-to-one and small group babywearing consultations in Hong Kong: carrier fitting, carrier selection and troubleshooting for newborns through toddlers, in person or online.",
+      "Babywearing consultant in Hong Kong. One-on-one consultations in person or online, carrier library try-ons and small workshops for parents and caregivers.",
   },
   {
     slug: "coding",
-    href: "/coding",
-    label: "Coding",
-    title: "Small digital products, side projects, and useful experiments.",
+    href: "/apps",
+    label: "Apps",
+    title: "Apps and small digital experiments.",
     description: "Mostly I build things I want to exist.",
     body: [
       "I completed Harvard's CS50x in 2025, mostly because my husband wanted to do it together (to be honest) but also because I'd dabbled in it years ago and never got around to exploring it again.",
@@ -513,7 +478,7 @@ export const openTabs = [
     cta: { label: "Get in touch", href: "/contact" },
     certificationLabel: "View CS50x certificate",
     certificationFile: "/cert-coding.png",
-    metaTitle: "Coding",
+    metaTitle: "Apps",
     metaDescription:
       "Harvard CS50x, a Cantonese learning app, and this website. Alexandra Colgan's side projects and digital experiments.",
   },
@@ -530,7 +495,7 @@ export const openTabs = [
     imageWidth: 768,
     imageHeight: 1024,
     body: [
-      "A running list of what's got my attention: books I'm in the middle of, podcasts I've been shouting about, and the writing I do that nobody's commissioned.",
+      "A running list of what's currently got my attention.",
       "Most of my best ideas at work have come from somewhere well outside the brief, so I've stopped treating this as a separate thing from the job.",
     ],
     metaTitle: "Currently",
@@ -539,18 +504,18 @@ export const openTabs = [
     nowList: [
       {
         label: "Reading",
-        value: "Dungeon Crawler Carl",
-        note: "A man in his boxer shorts and his ex's cat fight through a dungeon on live intergalactic TV. Not at all what I imagined I'd like, but I read all eight books faster than any other series I've picked up.",
+        value: "The Faith of Beasts",
+        note: "The second book in The Captive's War series, from the authors of one of my favorite series, The Expanse.",
       },
       {
         label: "Listening",
-        value: "Sleep Token",
-        note: "Possibly re-entering my emo rock phase.",
+        value: "Elderbrook, Joji, HAIM and Sleep Token",
+        note: "A bit of a random mix.",
       },
       {
         label: "Watching",
-        value: "Frieren: Beyond Journey's End",
-        note: "Almost nothing seems to happen sometimes, and yet it's very touching in a nostalgic way.",
+        value: "Star Trek",
+        note: "I've never seen it before, so I'm finally watching it.",
       },
     ],
     cta: { label: "Get in touch", href: "/contact" },
@@ -654,7 +619,7 @@ export const homeApproach = {
 
 export const homeWork = {
   kicker: "Selected Work",
-  title: "Work that made it out of the Word Doc.",
+  title: "Work that made it out of the Word doc.",
   intro:
     "A selection of campaigns, launches and ideas I've helped think up, write for, and send out into the world.",
   items: [
@@ -686,15 +651,14 @@ export const homeWork = {
 };
 
 export const homeTabs = {
-  kicker: "Open Tabs",
-  title:
-    "A few things I'm learning, making and thinking about beyond the brief.",
+  kicker: "Off Brief",
+  title: "Off Brief",
   intro:
-    "Yoga, coding experiments, babywearing, and whatever else is currently taking over my mind's browser history.",
+    "Yoga, babywearing and vibe coding are projects beyond the brief that I’m currently exploring. This is a space where I share what I’m learning, making and still figuring out.",
   tags: [
     { label: "Yoga", href: "/yoga" },
     { label: "Babywearing", href: "/babywearing" },
-    { label: "Coding", href: "/coding" },
+    { label: "Apps", href: "/apps" },
     { label: "Currently", href: "/currently" },
   ],
   ctaLabel: "See what I'm exploring",
