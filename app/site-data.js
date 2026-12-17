@@ -495,7 +495,7 @@ export const openTabs = [
     imageWidth: 768,
     imageHeight: 1024,
     body: [
-      "A running list of what's got my attention: books I'm in the middle of, podcasts I've been shouting about, and the writing I do that nobody's commissioned.",
+      "A running list of what's currently got my attention.",
       "Most of my best ideas at work have come from somewhere well outside the brief, so I've stopped treating this as a separate thing from the job.",
     ],
     metaTitle: "Currently",

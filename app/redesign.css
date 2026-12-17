@@ -428,3 +428,10 @@ html { font-size: 93.75%; }
 .ed-spread { grid-template-columns: 1fr 1fr; width: 100%; }
 @media (max-width: 860px) { .ed-spread { grid-template-columns: 1fr; } }
 .ed-pose-fallen .ed-pose-photo { background: #efefef; }
+
+/* Portfolio opening and logo band read as one blue section. */
+.pf .ed-masthead { background: var(--blue); color: #2e1308; }
+.pf .ed-masthead .ed-kicker { color: #2e1308; }
+.pf .ed-masthead p { color: #2e1308; }
+.pf .pf-intro-band, .pf .pf-marquee { background: var(--blue); }
+.pf .pf-marquee { padding-top: 0; padding-bottom: 48px; }
