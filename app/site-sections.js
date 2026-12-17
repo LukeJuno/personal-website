@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   brands,
-  contactLinks,
   homeContact,
   openTabs,
   services,
   values,
 } from "./site-data";
+import { Star } from "./accents";
 
 export function HeroPortrait() {
   return (
@@ -111,82 +111,56 @@ export function LogoMarquee() {
   );
 }
 
-// Understated two-tone alternating bands (not a per-row color cycle) —
-// flat color fields confined to the narrow column, not full-bleed cards.
-const OT_SECTION_TONES = ["cream", "parchment"];
+const OT_TONES = { yoga: "olive", babywearing: "butter", coding: "blue", currently: "rust" };
 
 export function OpenTabsGrid() {
   return (
-    <>
-      {openTabs.map((item, index) => (
-        <section className="ot-section" id={item.slug} key={item.slug}>
-          <div
-            className={`ot-section-inner ot-section-inner-${OT_SECTION_TONES[index % OT_SECTION_TONES.length]}`}
-          >
-            <article className="ot-row">
-              <Link className="ot-row-media" href={item.href}>
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(max-width: 560px) 100vw, 18rem"
-                />
-              </Link>
-              <div className="ot-row-copy">
-                <p className="ot-row-label">{item.label}</p>
-                <h3 className="ot-row-title">
-                  <Link href={item.href}>{item.title}</Link>
-                </h3>
-                <p className="ot-row-desc">{item.description}</p>
-                {item.credentials ? (
-                  <p className="ot-row-credential">
-                    {item.credentialsLabel || "Credentials"}: {item.credentials}
-                  </p>
-                ) : null}
-                <Link className="hp-inline-link ot-row-more" href={item.href}>
-                  Read more
-                </Link>
-              </div>
-            </article>
+    <div className="g g-cards">
+      {openTabs.map((item) => (
+        <article className={`g-card g-${OT_TONES[item.slug]}`} id={item.slug} key={item.slug}>
+          <Link className="g-card-media" href={item.href}>
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              fill
+              sizes="(max-width: 860px) 100vw, 50vw"
+            />
+          </Link>
+          <div className="g-card-copy">
+            <p className="g-caps">{item.label}</p>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            <Link className="g-button" href={item.href}>
+              Read more
+            </Link>
           </div>
-        </section>
+        </article>
       ))}
-    </>
+    </div>
   );
 }
 
-export function ContactPanel() {
+export function ContactPanel({
+  title = homeContact.title,
+  lead = homeContact.lead,
+  body = homeContact.body,
+}) {
   return (
-    <div className="hp">
-      <section className="hp-band hp-band-forest hp-contact" id="contact">
-        <div className="hp-inner hp-inner-narrow hp-center">
-          <h2 className="hp-heading hp-heading-light hp-contact-title">
-            {homeContact.title}
-          </h2>
-          <p className="hp-contact-lead">{homeContact.lead}</p>
-          {homeContact.body.map((line) => (
-            <p className="hp-contact-body" key={line}>
-              {line}
-            </p>
-          ))}
-          <a className="hp-button hp-button-invert" href={homeContact.ctaHref}>
-            {homeContact.ctaLabel}
-          </a>
-          <div className="hp-contact-links" aria-label="Social links">
-            {contactLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <section className="g g-contact g-choc" id="contact">
+      <Star shape="spiky" className="g-accent-left" />
+      <Star shape="twinkle" className="g-accent-right" />
+      <h2 className="g-title">{title}</h2>
+      <span className="g-rule" aria-hidden="true" />
+      <p className="g-contact-lead">{lead}</p>
+      {body.map((line) => (
+        <p className="g-contact-body" key={line}>
+          {line}
+        </p>
+      ))}
+      <Link className="g-cta" href={homeContact.ctaHref}>
+        {homeContact.ctaLabel}
+      </Link>
+    </section>
   );
 }
 

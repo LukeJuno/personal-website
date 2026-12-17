@@ -1,6 +1,7 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: { qualities: [75, 90] },
   async redirects() {
     // The old standalone case-study pages were removed in favor of the
     // /portfolio modals — send anyone with an old link (or Google) there
@@ -13,11 +14,15 @@ const nextConfig = {
       "hongkong-bank-foundation-website",
     ];
 
-    return oldCaseStudySlugs.map((slug) => ({
-      source: `/portfolio/${slug}`,
-      destination: "/portfolio",
-      permanent: true,
-    }));
+    return [
+      ...oldCaseStudySlugs.map((slug) => ({
+        source: `/portfolio/${slug}`,
+        destination: "/portfolio",
+        permanent: true,
+      })),
+      // Coding now lives on the Apps page.
+      { source: "/coding", destination: "/apps", permanent: true },
+    ];
   },
 };
 

@@ -1,4 +1,5 @@
 import SiteShell from "../site-shell";
+import PageHero from "../page-hero";
 import ContactForm from "../contact-form";
 import { services } from "../site-data";
 
@@ -22,20 +23,22 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <SiteShell>
+      <div className="g">
+        <PageHero
+          tone="blue"
+          kicker={<>Let&rsquo;s work together</>}
+          title={<>Have a brief, a blank page or an idea that&rsquo;s almost there?</>}
+          image="/home/about-portrait.webp"
+          alt="Alexandra Colgan at work."
+        >
+          <p>Freelance projects, creative collaborations and interesting side quests are all welcome.</p>
+        </PageHero>
+      </div>
+
       <section className="contact-section">
         <div className="contact-inner">
-          <p className="hp-kicker">Let&rsquo;s work together</p>
-
           <div className="contact-grid">
             <div className="contact-info">
-              <h1 className="contact-title">
-                Have a brief, a blank page or an idea that&rsquo;s almost there?
-              </h1>
-              <p className="contact-intro">
-                Freelance projects, creative collaborations and interesting
-                side quests are all welcome.
-              </p>
-
               <div className="contact-info-blocks">
                 <div>
                   <p className="contact-info-label">Availability</p>

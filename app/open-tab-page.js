@@ -1,8 +1,11 @@
 import Image from "next/image";
+import PageHero from "./page-hero";
 import Link from "next/link";
 import SiteShell from "./site-shell";
 import TabCredentials from "./tab-credentials";
 import { openTabs } from "./site-data";
+
+const HERO_TONES = { yoga: "olive", babywearing: "rust", currently: "rust" };
 
 export function tabBySlug(slug) {
   const tab = openTabs.find((item) => item.slug === slug);
@@ -21,29 +24,31 @@ export default function OpenTabPage({ slug, children }) {
   return (
     <SiteShell>
       <article className="tab-page">
-        <div className="tab-page-head">
-          <Link className="tab-page-back" href="/open-tabs">
-            Open Tabs
-          </Link>
-          <h1 className="tab-page-title">{tab.title}</h1>
+        <div className="g">
+          <PageHero
+            tone={HERO_TONES[slug]}
+            kicker={<Link href="/open-tabs">Off Brief</Link>}
+            title={tab.title}
+            image={tab.image}
+            alt={tab.imageAlt}
+            media={
+              slug === "babywearing" ? (
+                <div className="g-hero-media g-hero-logo">
+                  <a href="https://upholdbabywearing.com" target="_blank" rel="noreferrer">
+                    <img src="https://upholdbabywearing.com/assets/lockup-red.svg" alt="Uphold Babywearing" />
+                  </a>
+                </div>
+              ) : null
+            }
+          >
+            {tab.body?.length ? <p>{tab.body[0]}</p> : null}
+          </PageHero>
         </div>
 
-        {tab.image ? (
-          <Image
-            className="tab-page-image"
-            src={tab.image}
-            alt={tab.imageAlt}
-            width={tab.imageWidth}
-            height={tab.imageHeight}
-            priority
-            sizes="(max-width: 900px) 92vw, 900px"
-          />
-        ) : null}
-
-        {tab.body?.length ? (
+        {tab.body?.length > 1 || tab.comingSoon ? (
           <div className="tab-intro-band">
             <div className="tab-intro-band-inner">
-              {tab.body.map((line) => (
+              {tab.body.slice(1).map((line) => (
                 <p key={line}>{line}</p>
               ))}
               {tab.comingSoon ? (
@@ -177,7 +182,7 @@ export default function OpenTabPage({ slug, children }) {
         </div>
 
         <nav className="tab-page-more" aria-label="Other open tabs">
-          <p className="hp-kicker">Other tabs</p>
+          <p className="hp-kicker">More off brief</p>
           <ul>
             {openTabs
               .filter((item) => item.slug !== slug)

@@ -1,7 +1,9 @@
 import SiteShell from "../site-shell";
-import { LogoMarquee } from "../site-sections";
+import { ContactPanel, LogoMarquee } from "../site-sections";
+import PageHero from "../page-hero";
+import { Star } from "../accents";
 import { PortfolioWork } from "../portfolio-work";
-import { homeContact, portfolioIntro, portfolioSelectedWork } from "../site-data";
+import { portfolioIntro, portfolioSelectedWork } from "../site-data";
 
 const pageDescription =
   "Selected work for Sunkist, Hongkong Bank Foundation, Roche, Hong Kong Disneyland and Tropicana. Campaigns, brand platforms and copy by Alexandra Colgan.";
@@ -21,19 +23,25 @@ export default function PortfolioPage() {
   return (
     <SiteShell>
       <div className="hp pf">
-        <section className="pf-intro-band">
-          <div className="pf-intro">
-            <p className="hp-kicker">{portfolioIntro.kicker}</p>
-            <h1 className="pf-title">{portfolioIntro.title}</h1>
-            <p className="pf-intro-copy">{portfolioIntro.intro}</p>
-          </div>
-        </section>
+        <div className="g">
+          <PageHero
+            tone="blue"
+            kicker={portfolioIntro.kicker}
+            title={portfolioIntro.title}
+            image="/photos/standing.webp"
+            alt="Alexandra Colgan standing against a plain wall."
+            position="78% 30%"
+          >
+            <p>{portfolioIntro.intro}</p>
+          </PageHero>
+        </div>
 
         <LogoMarquee />
 
         <section className="pf-work-section" id="work">
           <div className="hp-inner">
             <div className="pf-work-heading">
+              <Star shape="twinkle" className="g-accent-inline g-accent-portfolio" />
               <p className="hp-kicker">{portfolioSelectedWork.kicker}</p>
               <div>
                 <h2 className="pf-work-heading-title">
@@ -48,22 +56,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        <section className="hp-band hp-band-forest hp-contact" id="contact">
-          <div className="hp-inner hp-inner-narrow hp-center">
-            <h2 className="hp-heading hp-heading-light hp-contact-title">
-              {homeContact.title}
-            </h2>
-            <p className="hp-contact-lead">{homeContact.lead}</p>
-            {homeContact.body.map((line) => (
-              <p className="hp-contact-body" key={line}>
-                {line}
-              </p>
-            ))}
-            <a className="hp-button hp-button-invert" href={homeContact.ctaHref}>
-              {homeContact.ctaLabel}
-            </a>
-          </div>
-        </section>
+        <ContactPanel />
       </div>
     </SiteShell>
   );

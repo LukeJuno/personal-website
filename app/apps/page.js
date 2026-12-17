@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "../site-shell";
+import PageHero from "../page-hero";
+import TabCredentials from "../tab-credentials";
+import { ContactPanel } from "../site-sections";
+import { tabBySlug } from "../open-tab-page";
 import { apps } from "./apps-data";
 
 const pageDescription =
@@ -17,16 +21,27 @@ export const metadata = {
   },
 };
 
+const tab = tabBySlug("coding");
+
 export default function AppsPage() {
   return (
     <SiteShell>
+      <div className="g">
+        <PageHero
+          tone="blue"
+          kicker="Off Brief"
+          title="Apps."
+          image="/photos/sofa.webp"
+          alt="Alexandra Colgan seated on a sofa."
+          position="50% 25%"
+        >
+          <p>Mostly I build things I want to exist.</p>
+        </PageHero>
+      </div>
+
       <div className="apps-page">
-        <header className="apps-intro">
-          <p className="section-kicker">Apps</p>
-          <h1 className="apps-title">Apps</h1>
-          <p className="apps-intro-copy">Apps I’ve made. This is where I experiment with vibe coding, using AI to
-            turn small ideas into real things.</p>
-        </header>
+        <p className="apps-intro-copy">Apps I’ve made. This is where I experiment with vibe coding, using AI to
+          turn small ideas into real things.</p>
 
         <ul className="apps-grid">
           {apps.map((app) => (
@@ -67,6 +82,32 @@ export default function AppsPage() {
           ))}
         </ul>
       </div>
+
+      <div className="g">
+        <section className="g-section g-butter">
+          <h2 className="g-title">Other things I&rsquo;ve built</h2>
+          <div className="g-columns">
+            {tab.projects.map((project) => (
+              <article key={project.name}>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="g-section g-paper g-prose">
+          {tab.body.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <TabCredentials
+            credentials={tab.credentials}
+            certificationLabel={tab.certificationLabel}
+            certificationFile={tab.certificationFile}
+          />
+        </section>
+      </div>
+
+      <ContactPanel />
     </SiteShell>
   );
 }

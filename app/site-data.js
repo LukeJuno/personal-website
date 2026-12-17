@@ -3,8 +3,7 @@ export const primaryNav = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
   { href: "/writing", label: "Writing" },
-  { href: "/apps", label: "Apps" },
-  { href: "/open-tabs", label: "Open Tabs" },
+  { href: "/open-tabs", label: "Off Brief" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -15,7 +14,6 @@ export const headerNav = [
   primaryNav.find((item) => item.href === "/about"),
   primaryNav.find((item) => item.href === "/portfolio"),
   primaryNav.find((item) => item.href === "/writing"),
-  primaryNav.find((item) => item.href === "/apps"),
   primaryNav.find((item) => item.href === "/open-tabs"),
 ];
 
@@ -23,7 +21,7 @@ export const footerNav = [
   { href: "/about", label: "About" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/writing", label: "Writing" },
-  { href: "/apps", label: "Apps" },
+  { href: "/open-tabs", label: "Off Brief" },
   { href: "/yoga", label: "Yoga" },
   { href: "/babywearing", label: "Babywearing" },
 ];
@@ -369,7 +367,7 @@ export const openTabs = [
       "I believe there's always something new to learn every time you step on the mat. I teach occasionally and practice most days. If you're looking for a class or a private session, get in touch.",
     ],
     credentials: "200hr YTT & CET with Samrat Dasgupta at Pure Yoga, 2020",
-    image: "/tabs/yoga-lead.webp",
+    image: "/photos/yoga.webp",
     imageAlt: "Alexandra Colgan in a low lunge with a side bend.",
     imageWidth: 1400,
     imageHeight: 933,
@@ -453,9 +451,9 @@ export const openTabs = [
   },
   {
     slug: "coding",
-    href: "/coding",
-    label: "Coding",
-    title: "Small digital products, side projects, and useful experiments.",
+    href: "/apps",
+    label: "Apps",
+    title: "Apps and small digital experiments.",
     description: "Mostly I build things I want to exist.",
     body: [
       "I completed Harvard's CS50x in 2025, mostly because my husband wanted to do it together (to be honest) but also because I'd dabbled in it years ago and never got around to exploring it again.",
@@ -486,7 +484,7 @@ export const openTabs = [
     cta: { label: "Get in touch", href: "/contact" },
     certificationLabel: "View CS50x certificate",
     certificationFile: "/cert-coding.png",
-    metaTitle: "Coding",
+    metaTitle: "Apps",
     metaDescription:
       "Harvard CS50x, a Cantonese learning app, and this website. Alexandra Colgan's side projects and digital experiments.",
   },
@@ -659,15 +657,14 @@ export const homeWork = {
 };
 
 export const homeTabs = {
-  kicker: "Open Tabs",
-  title:
-    "A few things I'm learning, making and thinking about beyond the brief.",
+  kicker: "Off Brief",
+  title: "Works in progress.",
   intro:
-    "Yoga, coding experiments, babywearing, and whatever else is currently taking over my mind's browser history.",
+    "Yoga, babywearing and coding are projects beyond the brief that I’m currently exploring. This is a space where I share what I’m learning, making and still figuring out.",
   tags: [
     { label: "Yoga", href: "/yoga" },
     { label: "Babywearing", href: "/babywearing" },
-    { label: "Coding", href: "/coding" },
+    { label: "Apps", href: "/apps" },
     { label: "Currently", href: "/currently" },
   ],
   ctaLabel: "See what I'm exploring",
