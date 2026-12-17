@@ -46,6 +46,15 @@ export default function OpenTabPage({ slug, children }) {
               {tab.body.map((line) => (
                 <p key={line}>{line}</p>
               ))}
+              {tab.comingSoon ? (
+                <p>
+                  {tab.comingSoon.text}{" "}
+                  <a href={tab.comingSoon.href} target="_blank" rel="noreferrer">
+                    {tab.comingSoon.linkLabel}
+                  </a>
+                  .
+                </p>
+              ) : null}
             </div>
           </div>
         ) : null}
@@ -159,6 +168,7 @@ export default function OpenTabPage({ slug, children }) {
 
           <TabCredentials
             credentials={tab.credentials}
+            credentialsLabel={tab.credentialsLabel}
             certificationLabel={tab.certificationLabel}
             certificationFile={tab.certificationFile}
             resumeLabel={tab.resumeLabel}

@@ -140,7 +140,7 @@ export function OpenTabsGrid() {
                 <p className="ot-row-desc">{item.description}</p>
                 {item.credentials ? (
                   <p className="ot-row-credential">
-                    Credentials: {item.credentials}
+                    {item.credentialsLabel || "Credentials"}: {item.credentials}
                   </p>
                 ) : null}
                 <Link className="hp-inline-link ot-row-more" href={item.href}>

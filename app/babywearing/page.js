@@ -1,6 +1,13 @@
 import OpenTabPage, { tabBySlug } from "../open-tab-page";
 
 const tab = tabBySlug("babywearing");
+const socialTitle = "Babywearing Consultant in Hong Kong | Alexandra Colgan";
+const socialImage = {
+  url: "/tabs/babywearing-share.jpg",
+  width: 900,
+  height: 1125,
+  alt: tab.imageAlt,
+};
 
 export const metadata = {
   title: tab.metaTitle,
@@ -14,10 +21,16 @@ export const metadata = {
   ],
   alternates: { canonical: "babywearing" },
   openGraph: {
-    title: "Babywearing Consultant in Hong Kong | Alexandra Colgan",
-    description:
-      "Certified babywearing consultant in Hong Kong. Carrier fitting, carrier selection and troubleshooting, in person or online.",
+    title: socialTitle,
+    description: tab.metaDescription,
     url: "babywearing",
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description: tab.metaDescription,
+    images: [socialImage.url],
   },
 };
 

@@ -46,6 +46,7 @@ function CredentialModal({ title, src, onClose }) {
 
 export default function TabCredentials({
   credentials,
+  credentialsLabel = "Credentials",
   certificationLabel,
   certificationFile,
   resumeLabel,
@@ -59,7 +60,7 @@ export default function TabCredentials({
     <>
       {credentials ? (
         <p className="tab-page-credential">
-          <strong>Credentials</strong>
+          <strong>{credentialsLabel}</strong>
           <span>{credentials}</span>
         </p>
       ) : null}
