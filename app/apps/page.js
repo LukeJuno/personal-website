@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "../site-shell";
 import Masthead from "../masthead";
+import LoubibiCarousel from "./loubibi-carousel";
 import TabCredentials from "../tab-credentials";
 import { ContactPanel } from "../site-sections";
 import { tabBySlug } from "../open-tab-page";
@@ -36,11 +37,7 @@ export default function AppsPage() {
         </Masthead>
 
         <section className="ed-feature">
-          <Link className="ed-pair" href={main.href} aria-label={`View ${main.name}`}>
-            {[1, 2].map((n) => (
-              <Image key={n} src={`/apps/loubibi/screens/loubibi-0${n}.webp`} alt={`Loubibi screen ${n}.`} width={720} height={1565} priority sizes="(max-width: 600px) 45vw, 270px" />
-            ))}
-          </Link>
+          <LoubibiCarousel />
           <div className="ed-feature-text">
             <h2>{main.name}</h2>
             {main.caption ? <p>{main.caption}</p> : null}
