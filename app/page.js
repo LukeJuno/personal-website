@@ -11,189 +11,176 @@ import {
   homeWork,
 } from "./site-data";
 
+function Split({ image, alt, title, text, cta, href, tone, reverse }) {
+  return (
+    <div className={`g-split g-${tone}${reverse ? " g-split-reverse" : ""}`}>
+      <div className="g-split-copy">
+        <h3 className="g-title">{title}</h3>
+        <p>{text}</p>
+        <Link className="g-button" href={href}>
+          {cta}
+        </Link>
+      </div>
+      <div className="g-split-media">
+        <Image src={image} alt={alt} fill sizes="(max-width: 860px) 100vw, 50vw" />
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <SiteShell>
-      <div className="hp">
-        {/* ---------------------------------------------------------- HERO */}
-        <section className="hp-hero">
-          <div className="hp-hero-copy">
-            <p className="hp-kicker hp-kicker-pill">{homeHero.kicker}</p>
-            <h1 className="hp-hero-title">
-              {homeHero.title}{" "}
-              <span className="hp-underline">{homeHero.titleAccent}</span>
+      <div className="g">
+        <section className="g-hero">
+          <div className="g-hero-copy g-choc">
+            <h1>
+              {homeHero.title} {homeHero.titleAccent}.
             </h1>
-            {homeHero.intro.map((line) => (
-              <p className="hp-hero-intro" key={line}>
-                {line}
-              </p>
-            ))}
-            <div className="hp-actions">
-              <Link className="hp-button" href="/portfolio">
-                See my work
-              </Link>
-            </div>
+            <p className="g-caps g-spread">
+              <span>Freelance creative</span>
+              <span>Copywriter</span>
+              <span>Hong Kong</span>
+            </p>
           </div>
-
-          <div className="hp-portrait">
-            <span className="hp-portrait-shadow" aria-hidden="true" />
+          <div className="g-hero-media">
             <Image
-              className="hp-portrait-image"
               src={homeHero.image}
               alt={homeHero.imageAlt}
-              width={1060}
-              height={1190}
+              fill
               priority
-              sizes="(max-width: 860px) 92vw, 44vw"
+              sizes="(max-width: 860px) 100vw, 50vw"
             />
           </div>
         </section>
 
-        {/* --------------------------------------------------------- ABOUT */}
-        <section className="hp-about" id="about">
-          <Image
-            className="hp-about-image"
-            src={homeAbout.image}
-            alt={homeAbout.imageAlt}
-            width={996}
-            height={664}
-            sizes="(max-width: 860px) 92vw, 44vw"
-          />
-          <div>
-            <p className="hp-kicker">{homeAbout.kicker}</p>
-            <h2 className="hp-heading">{homeAbout.title}</h2>
+        <section className="g-statement g-blue">
+          {homeHero.intro.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <Link className="g-button" href="/portfolio">
+            See my work
+          </Link>
+        </section>
+
+        <section className="g-split g-paper" id="about">
+          <div className="g-split-media">
+            <Image
+              src={homeAbout.image}
+              alt={homeAbout.imageAlt}
+              fill
+              sizes="(max-width: 860px) 100vw, 50vw"
+            />
+          </div>
+          <div className="g-split-copy">
+            <p className="g-caps">{homeAbout.kicker}</p>
+            <h2 className="g-title">{homeAbout.title}</h2>
             {homeAbout.paragraphs.map((line) => (
-              <p className="hp-body" key={line}>
-                {line}
-              </p>
+              <p key={line}>{line}</p>
             ))}
-            <Link className="hp-inline-link" href="/about">
+            <Link className="g-button" href="/about">
               More about me
             </Link>
           </div>
         </section>
 
-        {/* ------------------------------------------------------ SERVICES */}
-        <section className="hp-band hp-band-cream" id="services">
-          <div className="hp-inner">
-            <p className="hp-kicker hp-center">{homeServices.kicker}</p>
-            <h2 className="hp-heading hp-center hp-heading-wide">
-              {homeServices.title}
-            </h2>
-            <div className="hp-cards">
-              {homeServices.items.map((item) => (
-                <article className="hp-card" key={item.title}>
-                  <span
-                    className={`hp-dot hp-dot-${item.tone}`}
-                    aria-hidden="true"
-                  />
-                  <h3 className="hp-card-title">
-                    <em>{item.lead}</em>
-                    <br />
-                    {item.title}
-                  </h3>
-                  <p className="hp-body hp-body-tight">{item.description}</p>
-                </article>
-              ))}
-            </div>
-            <p className="hp-note">{homeServices.note}</p>
+        <section className="g-section g-butter" id="services">
+          <p className="g-caps">{homeServices.kicker}</p>
+          <h2 className="g-title">{homeServices.title}</h2>
+          <div className="g-columns">
+            {homeServices.items.map((item) => (
+              <article key={item.title}>
+                <h3>
+                  <em>{item.lead}</em> {item.title}
+                </h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+          <p>{homeServices.note}</p>
+        </section>
+
+        <section className="g-section g-rust">
+          <p className="g-caps">{homeApproach.kicker}</p>
+          <h2 className="g-title">{homeApproach.title}</h2>
+          <div className="g-columns">
+            {homeApproach.items.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* ------------------------------------------------------ APPROACH */}
-        <section className="hp-band hp-band-forest">
-          <div className="hp-inner">
-            <p className="hp-kicker hp-center hp-kicker-light">
-              {homeApproach.kicker}
-            </p>
-            <h2 className="hp-heading hp-center hp-heading-light">
-              {homeApproach.title}
-            </h2>
-            <div className="hp-approach">
-              {homeApproach.items.map((item, index) => (
-                <div key={item.title}>
-                  <p className="hp-approach-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="hp-approach-title">{item.title}</h3>
-                  <p className="hp-approach-copy">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------------- WORK */}
-        <section className="hp-band hp-band-mustard" id="work">
-          <div className="hp-inner">
-            <p className="hp-kicker">{homeWork.kicker}</p>
-            <h2 className="hp-heading hp-heading-narrow">{homeWork.title}</h2>
-            <p className="hp-body hp-lead">{homeWork.intro}</p>
-            <div className="hp-work">
-              {homeWork.items.map((item) => (
-                <Link className="hp-work-card" href={item.href} key={item.title}>
-                  <Image
-                    className="hp-work-image"
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={840}
-                    height={520}
-                    sizes="(max-width: 860px) 92vw, 30vw"
-                  />
-                  <h3 className="hp-work-title">{item.title}</h3>
-                  <p className="hp-work-meta">
-                    {item.sector}
-                    <br />
-                    {item.discipline}
-                  </p>
-                </Link>
-              ))}
-            </div>
-            <div className="hp-work-more">
-              <Link className="hp-inline-link" href="/portfolio">
-                See my portfolio
+        <section className="g-section g-paper g-work" id="work">
+          <p className="g-caps">{homeWork.kicker}</p>
+          <h2 className="g-title">{homeWork.title}</h2>
+          <p className="g-lead">{homeWork.intro}</p>
+          <div className="g-work-row">
+            {homeWork.items.map((item) => (
+              <Link href={item.href} key={item.title}>
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={840}
+                  height={520}
+                  sizes="(max-width: 860px) 100vw, 33vw"
+                />
+                <h3>{item.title}</h3>
+                <p className="g-caps">{item.sector}</p>
+                <p>{item.discipline}</p>
               </Link>
-            </div>
+            ))}
           </div>
+          <Link className="g-button" href="/portfolio">
+            See my portfolio
+          </Link>
         </section>
 
-        {/* ----------------------------------------------------- OPEN TABS */}
-        <section className="hp-band hp-band-clay" id="tabs">
-          <div className="hp-inner hp-inner-narrow hp-center">
-            <p className="hp-kicker">{homeTabs.kicker}</p>
-            <h2 className="hp-heading">{homeTabs.title}</h2>
-            <p className="hp-body hp-lead hp-lead-center">{homeTabs.intro}</p>
-            <ul className="hp-tags">
+        <section id="tabs">
+          <div className="g-section g-blue">
+            <p className="g-caps">{homeTabs.kicker}</p>
+            <h2 className="g-title">{homeTabs.title}</h2>
+            <p className="g-lead">{homeTabs.intro}</p>
+            <ul className="g-tags">
               {homeTabs.tags.map((tag) => (
                 <li key={tag.label}>
-                  <Link className="hp-tag" href={tag.href}>
-                    {tag.label}
-                  </Link>
+                  <Link href={tag.href}>{tag.label}</Link>
                 </li>
               ))}
             </ul>
-            <Link className="hp-button" href={homeTabs.ctaHref}>
-              {homeTabs.ctaLabel}
-            </Link>
           </div>
+          <Split
+            tone="olive"
+            title="Yoga"
+            text="Student and teacher."
+            cta="More about yoga"
+            href="/yoga"
+            image="/tabs/yoga-lead.webp"
+            alt="Alexandra in a yoga pose."
+          />
+          <Split
+            reverse
+            tone="butter"
+            title="Babywearing"
+            text="Consultations, carrier try-ons and small workshops in Hong Kong."
+            cta="More about babywearing"
+            href="/babywearing"
+            image="/tabs/babywearing-lead.webp"
+            alt="Alexandra carrying her newborn in a red ring sling."
+          />
         </section>
 
-        {/* ------------------------------------------------------- CONTACT */}
-        <section className="hp-band hp-band-forest hp-contact" id="contact">
-          <div className="hp-inner hp-inner-narrow hp-center">
-            <h2 className="hp-heading hp-heading-light hp-contact-title">
-              {homeContact.title}
-            </h2>
-            <p className="hp-contact-lead">{homeContact.lead}</p>
-            {homeContact.body.map((line) => (
-              <p className="hp-contact-body" key={line}>
-                {line}
-              </p>
-            ))}
-            <a className="hp-button hp-button-invert" href={homeContact.ctaHref}>
-              {homeContact.ctaLabel}
-            </a>
-          </div>
+        <section className="g-section g-choc g-contact" id="contact">
+          <h2 className="g-title">{homeContact.title}</h2>
+          <p className="g-lead">{homeContact.lead}</p>
+          {homeContact.body.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <Link className="g-button" href={homeContact.ctaHref}>
+            {homeContact.ctaLabel}
+          </Link>
         </section>
       </div>
     </SiteShell>

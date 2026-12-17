@@ -2,6 +2,16 @@ import "./globals.css";
 import "./home.css";
 import "./portfolio.css";
 import "./apps.css";
+import "./redesign.css";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata = {
   metadataBase: new URL("https://alexandracolgan.com"),
@@ -59,7 +69,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
