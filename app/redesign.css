@@ -267,7 +267,6 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ed-pose-camel { grid-column: 1 / 2; grid-row: 1; }
 .ed-pose-wild { grid-column: 2 / 4; grid-row: 1; }
 .ed-pose-handstand { grid-column: 1 / 3; grid-row: 2; }
-.ed-pose-fallen { grid-column: 3; grid-row: 2; }
 .ed-pose-camel img { object-position: 72% 50%; }
 
 .ed-spread { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; max-width: 1000px; margin: 0 auto; padding: 0 var(--hp-gutter); }
@@ -410,7 +409,6 @@ html { font-size: 93.75%; }
 .ed-pose .ed-pose-photo { position: relative; aspect-ratio: 1; background: #f8f8f7; }
 .ed-pose img { object-fit: cover; }
 .ed-pose-camel img { object-position: 68% 50%; }
-.ed-pose-fallen img { object-fit: contain; }
 .ed-pose figcaption { text-align: center; padding: 0 12px; }
 
 .ed-stamp-photo { align-self: center; max-width: 340px; margin-inline: auto; background: var(--rust); }
@@ -427,7 +425,6 @@ html { font-size: 93.75%; }
 .ed-stamp-photo { width: 100%; }
 .ed-spread { grid-template-columns: 1fr 1fr; width: 100%; }
 @media (max-width: 860px) { .ed-spread { grid-template-columns: 1fr; } }
-.ed-pose-fallen .ed-pose-photo { background: #efefef; }
 
 /* Portfolio opening and logo band read as one blue section. */
 .pf .ed-masthead { background: var(--blue); color: #2e1308; }
@@ -435,3 +432,11 @@ html { font-size: 93.75%; }
 .pf .ed-masthead p { color: #2e1308; }
 .pf .pf-intro-band, .pf .pf-marquee { background: var(--blue); }
 .pf .pf-marquee { padding-top: 0; padding-bottom: 48px; }
+
+.ed-credentials { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px var(--hp-gutter) 0; }
+.ed-credentials h2, .ed-subhead { margin: 0; max-width: none; text-align: center; font-size: 2rem; }
+.ed-credentials .tab-credential-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ed-page .ed-credentials .tab-credential-links button { border: 1px solid currentColor; padding: 14px 26px; font: 600 0.8125rem var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--choc); }
+.ed-page .ed-credentials .tab-credential-links button::after { content: none; }
+.ed-page .ed-credentials .tab-credential-links button:hover { background: var(--choc); border-color: var(--choc); color: #fff4e4; }
+.ed-subhead { padding: 16px var(--hp-gutter) 32px; }

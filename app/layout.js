@@ -44,7 +44,7 @@ export const metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Alexandra Colgan — Creative, writer, thinker",
+        alt: "Alexandra Colgan, freelance creative and copywriter in Hong Kong",
       },
     ],
   },

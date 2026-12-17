@@ -14,19 +14,6 @@ export function tabBySlug(slug) {
 
 const back = <Link href="/open-tabs">Off Brief</Link>;
 
-function Credentials({ tab }) {
-  return (
-    <TabCredentials
-      credentials={tab.credentials}
-      credentialsLabel={tab.credentialsLabel}
-      certificationLabel={tab.certificationLabel}
-      certificationFile={tab.certificationFile}
-      resumeLabel={tab.resumeLabel}
-      resumeFile={tab.resumeFile}
-    />
-  );
-}
-
 function Yoga({ tab }) {
   return (
     <>
@@ -38,11 +25,21 @@ function Yoga({ tab }) {
           <Image src={tab.image} alt={tab.imageAlt} width={2200} height={1467} priority quality={90} sizes="(max-width: 860px) 100vw, 760px" />
         </Squiggle>
       </div>
+      <div className="ed-credentials">
+        <h2>Yoga credentials</h2>
+        <TabCredentials
+          certificationLabel="Yoga certification"
+          certificationFile={tab.certificationFile}
+          resumeLabel="Yoga resume"
+          resumeFile={tab.resumeFile}
+        />
+      </div>
       <div className="ed-columns">
         {tab.body.slice(1).map((line) => (
           <p key={line}>{line}</p>
         ))}
       </div>
+      <h2 className="ed-subhead">A few of my favorite poses</h2>
       <div className="ed-poses">
         {["Camel", "Wild thing", "Handstand", "Fallen angel"].map((title) => {
           const shot = tab.gallery.find((item) => item.title === title);
@@ -60,9 +57,6 @@ function Yoga({ tab }) {
             </figure>
           );
         })}
-      </div>
-      <div className="ed-column">
-        <Credentials tab={tab} />
       </div>
     </>
   );

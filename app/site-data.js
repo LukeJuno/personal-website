@@ -389,10 +389,10 @@ export const openTabs = [
         caption: "One of my favorite playful backbends.",
       },
       {
-        src: "/photos/yoga-fallen-angel.webp",
+        src: "/photos/yoga-fallen-angel-square.webp",
         alt: "Alexandra Colgan in a fallen angel pose.",
-        width: 933,
-        height: 1400,
+        width: 2000,
+        height: 2000,
         title: "Fallen angel",
         caption: "A twist, forward bend, and inversion all in one.",
       },
