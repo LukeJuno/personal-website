@@ -41,9 +41,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og-name.png",
+        url: "/og-square.png",
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: "Alexandra Colgan, freelance creative and copywriter in Hong Kong",
       },
     ],
@@ -53,7 +53,7 @@ export const metadata = {
     title: "Alexandra Colgan — Freelance Creative + Copywriter in Hong Kong",
     description:
       "Creative campaigns, branding and copy. Hong Kong-based, available for freelance projects.",
-    images: ["/og-name.png"],
+    images: ["/og-square.png"],
   },
   alternates: {
     canonical: "/",
